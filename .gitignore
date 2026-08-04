@@ -1,0 +1,13 @@
+# upstream reference clones (re-clone via CLAUDE.md instructions)
+upstream/
+
+# user-provided audio clips — children's speech, never commit
+samples/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+
+# model caches
+.cache/

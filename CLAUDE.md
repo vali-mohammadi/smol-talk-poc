@@ -12,8 +12,27 @@ https://github.com/drivendataorg/on-top-of-pasketti (inference only, no training
   never fabricate test data.
 - Ask before any model/dependency download over ~5 GB.
 
+## Wayfinder map
+Work is charted as a wayfinder map on GitHub Issues:
+https://github.com/vali-mohammadi/smol-talk-poc/issues/1
+Tickets are sub-issues of the map with native blocked-by edges. Claim a ticket
+by assigning yourself before working it; resolve with a comment + close +
+one-line entry in the map's "Decisions so far".
+
+## Hardware
+Apple M3, 16 GB RAM, macOS — no CUDA. Use PyTorch MPS if it works, else CPU.
+
+## Upstream references
+Read-only clones in `upstream/` (gitignored). Re-clone if missing:
+- https://github.com/drivendataorg/on-top-of-pasketti
+- https://github.com/drivendataorg/childrens-speech-recognition-runtime
+Winners' code: `upstream/on-top-of-pasketti/word-track/{1st,2nd} Place/`.
+
 ## Setup
 (to be filled in as the environment is built)
 
 ## Gotchas
-(to be filled in as discovered)
+- `gh auth status` shows a stale account label (`kave-me`); the token actually
+  resolves to `vali-mohammadi`, which owns this repo.
+- `samples/` is gitignored on purpose — children's speech audio must never be
+  committed or pushed.
