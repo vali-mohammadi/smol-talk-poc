@@ -57,7 +57,5 @@ uv run python demo.py samples/
   datasets-server rows API; `samples/references.txt` has the ground-truth
   texts. TalkBank/CHILDES media is behind an auth wall now — not usable
   for automated fetching.
-- `gh auth status` shows a stale account label (`kave-me`); the token actually
-  resolves to `vali-mohammadi`, which owns this repo.
 - `samples/` is gitignored on purpose — children's speech audio must never be
   committed or pushed.

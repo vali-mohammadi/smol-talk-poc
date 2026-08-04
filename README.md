@@ -1,46 +1,94 @@
-# smol-talk-poc
+# smol-talk 🗣️ — children's speech recognition on a laptop
 
-Minimal proof-of-concept demo of children's speech recognition, built on the
-inference path shared by the winning solutions of the DrivenData
-["On Top of Pasketti"](https://github.com/drivendataorg/on-top-of-pasketti)
-challenge. Both top word-track winners run Alibaba's `qwen_asr` toolkit around
-a fine-tuned Qwen3-ASR-1.7B; this demo runs the exact same code path with the
-public base weights.
+> The inference pipeline behind the winning solutions of [DrivenData's children's
+> speech recognition challenge](https://github.com/drivendataorg/on-top-of-pasketti),
+> running fully locally on open base weights — verified end-to-end on real
+> children's audio.
 
-## Run it
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
+![Code: MIT](https://img.shields.io/badge/code-MIT-green)
+![Model: Apache 2.0](https://img.shields.io/badge/model-Apache--2.0-green)
+![Runs on Apple Silicon](https://img.shields.io/badge/runs%20on-Apple%20Silicon%20(MPS)-black)
+
+Children's speech is one of the hardest ASR domains — small vocal tracts,
+unstable pronunciation, scarce training data. The 2026 DrivenData challenge
+produced the strongest public work in this space, but the winners' fine-tuned
+weights won't be released until **Fall 2026**. This project answers a practical
+question ahead of that release: *can the winning pipeline be stood up today,
+locally and privately, so the winning weights become a drop-in upgrade the day
+they ship?*
+
+**Yes.** Both top word-track winners run the same open inference engine
+(Alibaba's [`qwen-asr`](https://pypi.org/project/qwen-asr/) toolkit around
+Qwen3-ASR-1.7B). This repo runs that exact code path with the public base
+checkpoint — one script, pinned environment, no cloud.
+
+## Verified results
+
+Real output of `demo.py` on seven child speakers (ages 6–11) from the open
+[speechocean762](https://huggingface.co/datasets/mispeech/speechocean762)
+corpus, on an Apple M3 (MPS):
+
+| clip | system transcript | reference |
+|---|---|---|
+| age 6, f | Billy likes blue. | BILLY LIKES BLUE |
+| age 6, m | Mark is going to see elephant. | MARK IS GOING TO SEE ELEPHANT |
+| age 7, f | Pity likes **the** blue balloon. | PITY LIKES **A** BLUE BALLON |
+| age 7, m | **Lily** is going to see monkey. | **LILLY** IS GOING TO SEE MONKEY |
+| age 8, m | **Jimmy** can paint the pig. | **JAYME** CAN PAINT THE PIG |
+| age 9, m | That was but the beginning. | THAT WAS BUT THE BEGINNING |
+| age 11, m | We don't want to carry it **to** far. | WE DON'T WANT TO CARRY IT **TOO** FAR |
+
+Only proper-name and homophone slips — a strong baseline for the *unfinetuned*
+model on accented child speech. Steady-state inference is ~4–6 s per clip on
+MPS (0.3–0.7 s for sub-second utterances); model load ~10–15 s warm.
+
+*Honest scope: this is a pipeline validation on short, read speech — not a
+formal WER benchmark.*
+
+## Quickstart
 
 ```bash
 uv sync                                   # Python 3.12 venv, pinned deps
 uv run hf download Qwen/Qwen3-ASR-1.7B    # one-time ~4.7 GB
-# put a few .wav/.mp3 clips in ./samples/  (gitignored — audio never leaves your machine)
-uv run python demo.py samples/
+python3 scripts/fetch_samples.py          # 7 open-corpus child clips → samples/
+uv run python demo.py samples/            # filename → transcript → seconds
 ```
 
-Output is one line per clip: `filename → transcript (seconds)`. Real run on an
-Apple M3 (MPS), using child clips (ages 6–11) from the open
-[speechocean762](https://huggingface.co/datasets/mispeech/speechocean762)
-corpus (Apache-2.0), reference text in brackets:
+Or drop your own `.wav`/`.mp3`/`.flac` files into `samples/`. Audio is
+processed entirely on-device and `samples/` is gitignored — **no children's
+audio ever enters this repository**.
 
-```
-age6f_billy_blue.wav     →  Billy likes blue.                   [BILLY LIKES BLUE]
-age6m_mark_elephant.wav  →  Mark is going to see elephant.      [MARK IS GOING TO SEE ELEPHANT]
-age7f_pity_balloon.wav   →  Pity likes the blue balloon.        [PITY LIKES A BLUE BALLON]
-age7m_lilly_monkey.wav   →  Lily is going to see monkey.        [LILLY IS GOING TO SEE MONKEY]
-age8m_jayme_pig.wav      →  Jimmy can paint the pig.            [JAYME CAN PAINT THE PIG]
-age9m_beginning.wav      →  That was but the beginning.         [THAT WAS BUT THE BEGINNING]
-age11m_carry_far.wav     →  We don't want to carry it to far.   [WE DON'T WANT TO CARRY IT TOO FAR]
-```
+## How it works
 
-Only proper-name and homophone slips — solid baseline for short read speech.
-Timing: model load ~10–50 s (cold vs warm), clips settle to ~4–6 s each after
-MPS warmup. Runs on CPU too (slower — the script warns when no MPS is
-available).
+- [`demo.py`](demo.py) (~45 lines, no configs) drives `Qwen3ASRModel` from the
+  `qwen-asr` package — the byte-identical engine both winning teams vendor and
+  the official competition runtime pins.
+- The toolkit handles resampling to 16 kHz mono, chunking, and decoding
+  (greedy, `language="English"` forcing text-only output — the configuration
+  the winners' reports converge on).
+- Dependency pins (`torch 2.9.1`, `transformers 4.57.6`, `librosa 0.11.0`)
+  come from the 1st-place solution's lockfile; everything resolves on macOS
+  arm64, with bf16 inference on Metal (MPS) and CPU fallback.
+- When the official fine-tuned checkpoints land (Fall 2026), the upgrade is a
+  one-line change: point `MODEL_ID` at the released weights. Same loader, same
+  pipeline — that swap is the point of this POC.
 
-## Expected quality
+## Process, documented
 
-This is the **base model, not the winning system** — the winners' fine-tuned
-weights are unreleased until the official models ship in **Fall 2026**. Expect
-reasonable but baseline transcription of children's speech, well short of the
-competition-winning WER. When the official fine-tuned weights land, point
-`MODEL_ID` in [demo.py](demo.py) at the released checkpoint (the loading code
-is identical — that's the point of this POC).
+The build was run as a mapped decision process — every research finding,
+trade-off, and approval is captured as a closed ticket with its reasoning:
+see the [project map](https://github.com/vali-mohammadi/smol-talk-poc/issues/1)
+and the `research/*` branches for the full winner-by-winner analysis. A
+client-facing overview lives in [client-summary.pdf](client-summary.pdf).
+
+## Credits
+
+- [DrivenData](https://github.com/drivendataorg/on-top-of-pasketti) and the
+  word-track winning teams, whose open solutions this builds on
+- [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) (Apache-2.0) and the
+  `qwen-asr` toolkit
+- [speechocean762](https://huggingface.co/datasets/mispeech/speechocean762)
+  (Apache-2.0) for openly licensed child-speech test data
+
+Code in this repository is MIT-licensed.
