@@ -29,7 +29,20 @@ Read-only clones in `upstream/` (gitignored). Re-clone if missing:
 Winners' code: `upstream/on-top-of-pasketti/word-track/{1st,2nd} Place/`.
 
 ## Setup
-(to be filled in as the environment is built)
+```bash
+uv sync                              # creates .venv from pinned pyproject/uv.lock (py3.12)
+uv run hf download Qwen/Qwen3-ASR-1.7B   # one-time ~4.7 GB weight pull
+uv run python demo.py samples/
+```
+- Inference engine: PyPI `qwen-asr==0.0.6` — the identical package both winners
+  vendor and the official runtime pins. API: `Qwen3ASRModel.from_pretrained(id)`
+  → `.transcribe(path, language="English")` → `[ASRTranscription(.text, .language)]`.
+- Pins from 1st Place's uv.lock: torch 2.9.1, transformers 4.57.6, librosa 0.11.0,
+  soundfile 0.13.1. vllm/flash-attn extras deliberately NOT installed (no macOS
+  wheels; the package guards them with try/except and uses the transformers backend).
+- MPS verified available on this M3; model is moved with `model.model.to("mps")`
+  after load (`transcribe` reads `self.model.device` dynamically, so post-load
+  moves work).
 
 ## Gotchas
 - `gh auth status` shows a stale account label (`kave-me`); the token actually
