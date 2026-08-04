@@ -49,6 +49,14 @@ uv run python demo.py samples/
   ~0.3–3 s per short clip. Model load ~10–15 s.
 - transformers emits pad_token_id/temperature notices on every generate;
   demo.py silences them with `hf_logging.set_verbosity_error()`.
+- Cold runs are much slower (observed 52 s load + 89 s first clip right after
+  the weight download — OS cache/paging); warm runs load in ~8–15 s and settle
+  to ~4–6 s per ~3 s clip.
+- `samples/` holds 7 child clips (ages 6–11, distinct speakers) pulled from
+  speechocean762 (HF `mispeech/speechocean762`, Apache-2.0) via the HF
+  datasets-server rows API; `samples/references.txt` has the ground-truth
+  texts. TalkBank/CHILDES media is behind an auth wall now — not usable
+  for automated fetching.
 - `gh auth status` shows a stale account label (`kave-me`); the token actually
   resolves to `vali-mohammadi`, which owns this repo.
 - `samples/` is gitignored on purpose — children's speech audio must never be
