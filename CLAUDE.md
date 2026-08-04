@@ -45,6 +45,10 @@ uv run python demo.py samples/
   moves work).
 
 ## Gotchas
+- First transcribed clip includes MPS warmup (2–20 s); steady state is
+  ~0.3–3 s per short clip. Model load ~10–15 s.
+- transformers emits pad_token_id/temperature notices on every generate;
+  demo.py silences them with `hf_logging.set_verbosity_error()`.
 - `gh auth status` shows a stale account label (`kave-me`); the token actually
   resolves to `vali-mohammadi`, which owns this repo.
 - `samples/` is gitignored on purpose — children's speech audio must never be
