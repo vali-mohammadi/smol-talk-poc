@@ -11,3 +11,6 @@ __pycache__/
 
 # model caches
 .cache/
+
+# downloaded test set (contains children's audio), never commit
+data/

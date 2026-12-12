@@ -1,0 +1,193 @@
+speaker	age	gender	seconds	reference	hypothesis
+0003	6	m	3.36	mark is going to see elephant	mark is going to see elephant
+0003	6	m	2.94	kate loves china	kate loves china
+0003	6	m	2.83	2648	2648
+0003	6	m	2.96	7342	7342
+0044	6	m	2.85	andy likes brown	andy likes ball
+0044	6	m	4.39	mandy loves lives in australian	wendy lives lives in australia
+0044	6	m	3.65	1599	1599
+0044	6	m	3.67	3646	3646
+0049	7	f	4.66	made likes white	maid likes white
+0049	7	f	4.71	dora can see the sheep	bob can see the sheep
+0049	7	f	2.8	462	462
+0049	7	f	5.4	3898	3898
+0092	6	f	2.98	bill likes yellow	bear likes yellow
+0092	6	f	3.2	it alice owned	it is alices aunt
+0092	6	f	2.98	it is a little sea	it is a little scene
+0092	6	f	3.38	6527	6527
+0093	6	f	2.78	billy likes blue	billy likes blue
+0093	6	f	3.48	bobby can see the goat	bobby can see the goat
+0093	6	f	3.97	john is go king to see cat	john is going to see cat
+0093	6	f	2.71	2964	2964
+0094	6	m	3.58	lilly is going to see zebra	lily is going to see zebra
+0094	6	m	3.25	andy is going to see bird	andy is going to see a bird
+0094	6	m	3.29	lynda lives in canada	linda lives in canada
+0094	6	m	3.12	2992	2992
+0096	6	m	3.37	lisa likes brown	lisa likes brown
+0096	6	m	4.96	mike has got the grape	mike has got the grape
+0096	6	m	3.5	tom can draw the tiger	tom can draw the tiger
+0096	6	m	3.33	33 there 9	sweet sweet the night
+0111	6	m	3.1	it is anns plum	is aunt plum
+0111	6	m	3.31	ann is from germany	ann is from germany
+0111	6	m	3.49	1645	1645
+0111	6	m	2.06	17	17
+0112	6	f	2.29	it is not fish	it is not fish
+0112	6	f	3.6	layla can draw the donkey	爷爷很着着 donkey
+0112	6	f	2.97	lisa loves australian	123
+0112	6	f	2.66	7946	7946
+0113	6	m	2.92	bob likes blue	bob likes blue
+0113	6	m	3.83	lynda likes the purple one	dinner likes the purple one
+0113	6	m	4.47	lisa can draw the zebra	lisa can draw the zebra
+0113	6	m	3.76	tom lives in france	tom lives in france
+0114	6	m	3.51	mike has got the longan	mike has got the long gun
+0114	6	m	2.51	2603	2603
+0114	6	m	2.13	8766	8766
+0114	6	m	6.73	6046	6046
+0122	6	m	2.57	look at the wolf	look at the wolf
+0122	6	m	3.2	tim is going to see deer	timmy is going to sit there
+0122	6	m	2.97	she loves japan	she loves japan
+0122	6	m	3.67	6956	6956
+0133	7	f	3.06	jayme likes yellow	jimmy likes yellow
+0133	7	f	2.67	932	932
+0133	7	f	3.98	3698	3698
+0133	7	f	3.01	jack likes hot dog	jack likes hot dog
+0149	7	f	3.3	pity likes a blue ballon	pity likes the blue balloon
+0149	7	f	2.99	jack went to see tiger	jack want to see tiger
+0149	7	f	2.87	david lives in japan	david lives in japan
+0149	7	f	3.64	4266	4266
+1046	7	m	3.39	sand ran away from the deer	send rain away from there
+1046	7	m	2.92	peter can see the panda	peter can see the panda
+1046	7	m	2.93	2064	2064
+1046	7	m	3.26	1820	1820
+1050	8	m	2.74	jayme can paint the pig	jimmy can paint the pig
+1050	8	m	1.93	i like kangaroo	i like kangaroo
+1050	8	m	2.35	3364	3364
+1050	8	m	2.77	mandy likes tofu	maddie likes tofu
+1061	7	f	2.84	billy can see the turkey	billy can see the turkey
+1061	7	f	2.8	and there was duck	and there was dark
+1061	7	f	3.18	teddy is from canada	teddy is from canada
+1061	7	f	3.04	lilly loves china	lily loves china
+1075	7	m	3.33	david can see the cat	david can see the cat
+1075	7	m	3.16	tim can draw the whale	tim can draw the well
+1075	7	m	2.14	i like tiger	i like tiger
+1075	7	m	3.94	teddy can draw the eagle	daddy can draw the eagle
+1076	7	m	2.81	lynda likes orange	linda likes orange
+1076	7	m	4.16	mary than point the cow	mary then picked the call
+1076	7	m	3.48	timmy can draw the duck	timmy can draw the dog
+1076	7	m	5.43	0978	there is 97 a
+1404	7	m	7.48	the turkey wakes up	the truckee was walked up
+1404	7	m	6.76	come and see the squid	come and see the thread
+1404	7	m	5.64	she loves canada	she loves canada
+1404	7	m	4.12	8211	8211
+1422	7	m	4.72	jim will paint my house green	jump with pete my whole screen
+1422	7	m	5.85	mary is going to see dog	mary is going to see dog
+1422	7	m	4.05	dora can see the goose	dad can see the girls
+1422	7	m	4.55	layla is from australia	lily is from australia
+1465	8	m	4.02	handy can draw the turkey	henry can draw the turkey
+1465	8	m	6.45	cathy is a friend from freeze	kathy is a friend from france
+1465	8	m	3.43	6789	6789
+1465	8	m	3.32	1210	1210
+1469	6	m	3.93	i ran away from the goat	i ran away from the goat
+1469	6	m	3.73	jayme is going to see cat	jamie is going to see cat
+1469	6	m	3.85	lowen is going to see mouse	loren is going to see mice
+1469	6	m	4.48	so dora went to find the cow	so dora went to find the cow
+1501	7	m	3.27	lilly is going to see monkey	lily is going to see monkey
+1501	7	m	3.11	jim is going to see tiger	jim is going to see tiger
+1501	7	m	2.54	303	303
+1501	7	m	2.52	6221	622
+1502	7	m	3.33	jack likes the black ball	jack likes the black ball
+1502	7	m	4.09	so teddy went to find the ant	so teddy went to find the aunt
+1502	7	m	3.33	peter can pant the wetter	peter can punch the writer
+1502	7	m	3.72	so betty what to find the gars	so betty went to find the girls
+1503	7	m	3.77	door will paint my house orange	do we punch my house allergy
+1503	7	m	3.44	lynda is going to see monkey	lita is going to see monkey
+1503	7	m	2.56	lynda went to see dog	and want to say dark
+1503	7	m	3.09	layla can paint the dog	let us get back to the dog
+2007	8	m	3.65	6802	6802
+2007	8	m	3.51	9560	9560
+2007	8	m	3.57	alisa has a beautiful jeans	elisa has a beautiful jeans
+2007	8	m	3.01	david got the t shirt	david got the t shirt
+2014	9	f	2.81	jayme can draw the war	jimmy can draw the wall
+2014	9	f	3.02	mary went to see mouse	mary wants to see mouse
+2014	9	f	2.93	6045	6045
+2014	9	f	3.63	29092	to neither than to
+2027	8	m	3.98	so tim went to find the cat	so tim went to find the cat
+2027	8	m	3.21	jim can draw the zebra	can you draw the rubber
+2027	8	m	3.5	jayme went to see cat	jimmy went to see cat
+2027	8	m	3.75	6913	6913
+2030	8	m	3.55	andy went to see hen	andy went to see him
+2030	8	m	3.62	david can draw the lion	david can draw the line
+2030	8	m	3.34	tina went to see goat	tina went to see goat
+2030	8	m	5.59	lilly is going to see tiger	nelly is going to see tiger
+3007	10	m	3.19	is there a good place at table	is there a good place at table
+3007	10	m	2.46	and i love you so	and i love you so
+3007	10	m	3.89	you would know what to do with it	you would know what to do with it
+3007	10	m	2.7	what was the time now	what was the time now
+3012	9	m	4.31	there well many things new to me	there were many things new to me
+3012	9	m	4.84	but what wad you have me do about it	but what would you have me do about it
+3012	9	m	2.24	wad he love me	would he love me
+3012	9	m	3.06	well that is is goods	well that is good
+3014	9	m	2.06	we will not wait	we will not wait
+3014	9	m	3.24	i am to have the driving of them	i am to have the driving of them
+3014	9	m	3.24	i have too much already	i have too much already
+3014	9	m	2.97	i like to have it before my eyes	i like to have it before my eyes
+3027	8	f	2.97	you have only to go on	you have only to go on
+3027	8	f	5.1	this was when i was in my 7th year	this was when i was in my 7th year
+3027	8	f	5.77	what in short was it that he had done	what in short was it that he had done
+3027	8	f	5.06	i had but to go after and find them	i had but to go after and find them
+3060	9	m	3.61	that was but the beginning	that was but the beginning
+3060	9	m	3.04	love me love my dog you know	love me love my dog you know
+3060	9	m	2.64	there are too sweet	they are too sweet
+3060	9	m	3.74	do you want to play with us	do you want to play with us
+3075	9	f	2.98	tell me will you be here long	tell me where you belong
+3075	9	f	4.08	but what am i to do about this	but what am i to do about this
+3075	9	f	3.71	it was easy what he had to do	it was easy what he had to do
+3075	9	f	2.48	from it she looked to	from yet she looked
+3214	9	m	2.78	let me do as i wish	let me do as i wish
+3214	9	m	3.34	one does not you know after are time	one does not know after time
+3214	9	m	2.14	look i tell you	look i tell you
+3214	9	m	2.77	that was the dog you know	that was the dog you know
+3412	9	m	2.84	go to her i tell you	go to her i tell you
+3412	9	m	2.61	how do we know	how do we know
+3412	9	m	3.47	was there any place to play	was there any place to play
+3412	9	m	3.68	for a 2nd we look black	for a 2nd we looked back
+3631	9	f	3.0	i turned the child round	i turned the child round
+3631	9	f	2.93	you do not know mine	you do not know me
+3631	9	f	3.33	but that will in clouds	but that was in clouds
+3631	9	f	3.4	she was so like you child	she was so like you child
+5015	10	m	3.62	they must have done it for fun	they must have done it for fun
+5015	10	m	3.59	he was afraid to know his was alone	he was afraid to know he was alone
+5015	10	m	2.61	so were the others	so were the others
+5015	10	m	4.71	we will talk about the matter more some other time	we will talk about the matter more some other time
+5017	10	f	2.52	as 4 you you must come	as for you you must come
+5017	10	f	4.78	but i do not care to take talk about that	but i do not care to talk about that
+5017	10	f	2.59	nothing here is really his	nothing here is really his
+5017	10	f	2.83	i ask no more than that	i ask no more than that
+5029	11	m	2.87	now we have done with the subject	now we have done with the subject
+5029	11	m	3.68	but that will become of me poor and alone	but that will become of me poor and alone
+5029	11	m	3.13	and what he most like do will be	and what he most likely will be
+5029	11	m	2.6	but she saw it different	but she saw it different
+5072	10	m	2.94	the kids are growing up	the kids are growing up
+5072	10	m	2.41	what shall i do with them	what shall i do with them
+5072	10	m	5.81	well do not let him have too much of it	well do not let him have too much of it
+5072	10	m	3.66	people take leave of each other	people take leave of each other
+5220	11	m	3.87	we do not want to carry it too far	we do not want to carry it to far
+5220	11	m	3.67	by what right do you ask	by what writer do you ask
+5220	11	m	4.45	plays off and on about a coach	plays off and on about a coach
+5220	11	m	4.74	he was to be away a long long time	he was to be away a long long time
+5406	11	f	3.09	think of your brother	think of your brother
+5406	11	f	5.39	all of us want to forget something or somebody	all of us want to forget something or somebody
+5406	11	f	4.47	the room was soon full of people	the room was soon full of people
+5406	11	f	2.69	the house is strong	the house is strong
+5428	11	f	3.48	nothing i should like so much	nothing i should like so much
+5428	11	f	2.49	you would not pay	you would not pay
+5428	11	f	2.52	i may be late	i may be late
+5428	11	f	3.54	i must find you something else	i must find you something else
+5432	11	f	2.71	i will tell my mother	i will tell my mother
+5432	11	f	3.09	the hours passed by	the hours passed by
+5432	11	f	3.31	that old woman can follow	that old woman can follow
+5432	11	f	4.98	his kind will come 1st and better ones after	he kind will come 1st and better ones after
+5547	11	m	4.04	he would give jack a drink	he would give jack a drink
+5547	11	m	2.34	pay me some time	pay me some time
+5547	11	m	10.28	in the other country could it be done at all	in no other country could it be done at all
+5547	11	m	6.42	but it is only outside he is old	but it is only outside he is old

@@ -43,8 +43,36 @@ Only proper-name and homophone slips, which is a strong baseline for the *unfine
 model on accented child speech. Steady-state inference is about 4 to 6 s per clip on
 MPS (0.3 to 0.7 s for sub-second utterances). Model load is about 10 to 15 s warm.
 
-*Scope: this checks that the pipeline runs on short, read speech. It is not a
-formal WER benchmark.*
+*Scope: the table checks that the pipeline runs on short, read speech.*
+
+## Word error rate
+
+After the table I wanted a number, so I added `eval_wer.py`. It takes the first four
+utterances of each of the 48 child speakers (ages 6 to 11) in the speechocean762 test
+split, 192 clips and 910 reference words, and scores the base model with `jiwer` after
+the Whisper English text normalizer.
+
+| | |
+|---|---|
+| WER, all 192 clips | 15.3% |
+| Clips transcribed exactly | 59% |
+| WER, ages 6 and 7 (96 clips) | 21% and 30% |
+| WER, ages 8 and 9 (56 clips) | 12% and 14% |
+| WER, ages 10 and 11 (40 clips) | 3% and 4% |
+
+The error is mostly in the youngest speakers. Three things make the number look worse
+than the model is. The reference is the sentence the child was asked to read, not what
+the child said. Names count as errors when the spelling differs (Lilly and Lily, Lynda
+and Linda). And the speakers are Mandarin-speaking children reading English. A few clips
+fail badly: one six year old's sentence came back partly in Chinese characters.
+
+This is 192 clips from one corpus of read speech, with small groups per age, so treat it
+as a rough baseline. The per-clip output is in `results/wer_utterances.tsv` and the
+summary in `results/wer.json`. To run it again (about 20 minutes on an M3):
+
+```bash
+uv run --with jiwer --with whisper-normalizer --with pandas --with pyarrow python eval_wer.py
+```
 
 ## Quickstart
 
