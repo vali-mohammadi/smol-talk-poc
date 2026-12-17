@@ -14,7 +14,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
-VIDEO_URL_PLACEHOLDER
+https://github.com/user-attachments/assets/6c1332b6-ffd8-4770-83f5-aae58ec543e4
 
 Children's speech is one of the hardest ASR domains: small vocal tracts, unstable pronunciation, scarce training data. The 2026 [DrivenData children's speech recognition challenge](https://github.com/drivendataorg/on-top-of-pasketti) produced the strongest public work in this space, but the winners' fine-tuned weights won't be released until **Fall 2026**. This project asks whether the winning pipeline can be stood up today, locally and privately, so the winning weights become a drop-in upgrade the day they ship. It can. Both top word-track winners run the same open inference engine, Alibaba's [`qwen-asr`](https://pypi.org/project/qwen-asr/) toolkit around Qwen3-ASR-1.7B. This repo runs that code path with the public base checkpoint.
 
