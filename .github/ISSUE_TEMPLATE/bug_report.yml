@@ -1,0 +1,38 @@
+name: Bug report
+description: The demo, the word error rate script or the setup does not work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach audio, especially children's speech. Paste text only.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Paste the command and its output.
+      render: text
+  - type: input
+    id: machine
+    attributes:
+      label: Machine and OS
+      placeholder: Apple M3, 16 GB, macOS 15
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - uv sync / model download
+        - scripts/fetch_samples.py
+        - demo.py
+        - eval_wer.py
+        - other

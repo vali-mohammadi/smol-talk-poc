@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "smol-talk-poc"
+abstract: "Children's speech recognition on a laptop: the inference path of the DrivenData challenge winners, run locally on the open Qwen3-ASR-1.7B base weights, with a word error rate measured on 192 clips from 48 child speakers."
+type: software
+authors:
+  - family-names: Mohammadi
+    given-names: Vali Ollah
+version: 1.0.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/vali-mohammadi/smol-talk-poc"
+keywords:
+  - speech-recognition
+  - childrens-speech
+  - qwen3-asr
+  - on-device
+  - word-error-rate

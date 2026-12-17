@@ -1,0 +1,31 @@
+name: CI
+
+# The demo and the WER run need the 4.7 GB model and audio downloads, so CI
+# does not run them. It checks that the scripts parse, lint clean, and that
+# the lockfile matches pyproject.toml.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks (Python 3.12)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - name: Lockfile matches pyproject.toml
+        run: uv lock --check
+      - name: Syntax check
+        run: python -m py_compile demo.py eval_wer.py scripts/fetch_samples.py
+      - name: Lint (ruff, errors and undefined names)
+        run: uvx ruff check --select E4,E7,E9,F .

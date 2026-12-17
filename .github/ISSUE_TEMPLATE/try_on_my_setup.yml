@@ -1,0 +1,27 @@
+name: Try it on my audio or machine
+description: You ran it on your own clips, another machine, or other weights, and want to compare or ask.
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach audio or private recordings here. Describe the clips and share text results only.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Your setup
+      description: Machine and device (MPS, CPU, other), which weights (base or fine-tuned), and what kind of speech (age range, accent, read or free speech).
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What you saw
+      description: Transcripts, word error rate or timings, and how they compare with the README.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: What you want to know or where you are stuck.
+    validations:
+      required: true
